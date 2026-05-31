@@ -87,7 +87,7 @@ build() {
     cd "${_package_name}"
     sed -r \
       -e "s|##INSTALL_PATH##|.|" \
-      -e "s|##DISPLAY_NAME##|Proton CachyOS ${_srctag}|" \
+      -e "s|##DISPLAY_NAME##|Proton CachyOS|" \
       -e "s|##INTERNAL_TOOL_NAME##|${pkgname}|" \
       "${srcdir}/compatibilitytool.vdf.template" > compatibilitytool.vdf
     find -name "*.reg" -exec sed -i 's/"LogPixels"=dword:00000060/"LogPixels"=dword:000000c0/g' {} \;
