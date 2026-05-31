@@ -87,9 +87,10 @@ build() {
     cd "${_package_name}"
     sed -r \
       -e "s|##INSTALL_PATH##|.|" \
-      -e "s|##DISPLAY_NAME##|proton-cachyos-${_srctag} (steam linux runtime)|" \
+      -e "s|##DISPLAY_NAME##|Proton CachyOS ${_srctag}|" \
       -e "s|##INTERNAL_TOOL_NAME##|${pkgname}|" \
       "${srcdir}/compatibilitytool.vdf.template" > compatibilitytool.vdf
+    find -name "*.reg" -exec sed -i 's/"LogPixels"=dword:00000060/"LogPixels"=dword:000000c0/g' {} \;
 }
 
 package() {
